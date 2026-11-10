@@ -208,3 +208,17 @@ Mantener los estilos decorativos en el CSS a través de pseudoelementos nos perm
 
 4. **Uso de `transition` y `ease` para microinteracciones:**
 La propiedad `transition` y la función de temporización `ease` (vistas en el CSS) son clave para la retroalimentación táctil. Permiten que cambios bruscos de estado, como el hundimiento de un botón con `:active` o el cambio de color con `:hover`, se perciban como animaciones naturales y agradables. Esto eleva la calidad de la interfaz sin necesidad de recurrir a JavaScript o animaciones complejas.
+
+# Hallazgos: Arquitectura BEM y Modularidad
+
+**1. ¿Qué significa la sigla BEM y cómo se escribe visualmente?**
+BEM significa **Block, Element, Modifier** (Bloque, Elemento, Modificador). Es una convención de nomenclatura para CSS. Visualmente se escribe así:
+- **Bloque:** `.card` (Entidad independiente y reutilizable).
+- **Elemento:** `.card__title` (Parte del bloque, se une con doble guion bajo `__`).
+- **Modificador:** `.card--destacada` (Variación del bloque o elemento, se une con doble guion medio `--`).
+
+**2. ¿Por qué dividir el CSS en varios archivos facilita el trabajo colaborativo?**
+La modularidad permite que el equipo de desarrollo trabaje en paralelo sin generar conflictos. Por ejemplo, si un desarrollador está modificando los estilos de las tarjetas (`card.css`) y otro está modificando el pie de página (`footer.css`), no se pisarán los cambios en Git. Además, el código es mucho más fácil de leer, mantener y escalar, ya que cada archivo tiene una única responsabilidad.
+
+**3. ¿Cómo esta metodología evita la guerra de especificidad (Cascada) al mantener un peso plano?**
+Antes, el CSS usaba selectores anidados como `article h2` o `aside ul li a`, lo que aumentaba el peso de la especificidad. Si querías sobrescribir un estilo, debías usar selectores más largos o `!important`. Con BEM, todos los estilos se aplican usando **una sola clase** (peso 10). Esto hace que la especificidad sea plana y predecible, evitando que reglas lejanas en otros archivos afecten accidentalmente a un componente.

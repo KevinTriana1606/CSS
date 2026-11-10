@@ -1,0 +1,39 @@
+.btn {
+    display: inline-block;
+    padding: 10px 20px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 0.95rem;
+    text-align: center;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
+    cursor: pointer;
+}
+
+.btn:active {
+    transform: translateY(2px);
+}
+
+/* MODIFICADOR: Botón primario (Borde y texto rojo) */
+.btn--primary {
+    background-color: transparent;
+    border: 2px solid var(--color-acento);
+    color: var(--color-acento);
+}
+
+.btn--primary:hover {
+    background-color: var(--color-acento);
+    color: var(--color-texto-invertido);
+}
+
+/* MODIFICADOR: Botón secundario (Borde y texto azul) */
+.btn--secondary {
+    background-color: transparent;
+    border: 2px solid var(--color-primario);
+    color: var(--color-primario);
+}
+
+.btn--secondary:hover {
+    background-color: var(--color-primario);
+    color: var(--color-texto-invertido);
+}

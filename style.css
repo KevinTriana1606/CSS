@@ -1,3 +1,10 @@
+/* IMPORTACIÓN DE MÓDULOS (Arquitectura) */
+@import url('assets/layout/header.css');
+@import url('assets/layout/sidebar.css');
+@import url('assets/layout/footer.css');
+@import url('assets/ui/card.css');
+@import url('assets/ui/buttons.css');
+
 :root {
     --color-primario: #1e88e5;
     --color-secundario: #6a1b9a;
@@ -12,7 +19,6 @@
 
     --color-fondo-header: #e3f2fd;
     --color-fondo-aside: #f3e5f5;
-    --color-fondo-articulo: #fafafa;
     --color-fondo-footer: #eceff1;
 
     --color-titulo-aside: #4a148c;
@@ -26,12 +32,13 @@
 
     --fuente-principal: 'Poppins', sans-serif;
 
-
     --espaciado-pequeno: 8px;
     --espaciado-medio: 16px;
     --espaciado-grande: 24px;
 }
 
+
+/* ESTILOS BASE */
 * {
     box-sizing: border-box;
 }
@@ -46,64 +53,6 @@ html, body {
     background-color: var(--color-fondo);
 }
 
-/* ================= HEADER ================= */
-header {
-    width: 100%;
-    background-color: var(--color-fondo-header);
-    background-image: url('img/header.jpg');
-    background-size: cover;
-    background-position: center;
-    padding: var(--espaciado-grande);
-    text-align: center;
-}
-
-header nav ul li {
-    display: inline-block;
-    font-size: 16px;
-    margin: 0 var(--espaciado-medio);
-}
-
-header nav ul li a {
-    color: var(--color-texto-invertido);
-    font-weight: bold;
-}
-
-/* ================= ASIDE (Izquierda) ================= */
-aside {
-    float: left;
-    width: 25%;
-    padding: var(--espaciado-grande);
-    background-color: var(--color-fondo-aside);
-}
-
-aside h2 {
-    font-size: 1.2rem;
-    color: var(--color-titulo-aside);
-    border-bottom: 1px solid var(--color-borde-aside);
-    padding-bottom: var(--espaciado-pequeno);
-}
-
-aside ul {
-    padding: var(--espaciado-pequeno);
-    margin: var(--espaciado-pequeno);
-}
-
-aside ul li {
-    margin-bottom: 1px;
-}
-
-aside ul li a {
-    color: var(--color-enlace-aside);
-    text-decoration: none;
-    font-weight: 500;
-}
-
-aside ul li a:hover {
-    text-decoration: underline;
-    color: var(--color-enlace-aside-hover);
-}
-
-/* ================= MAIN (Derecha) ================= */
 main {
     float: right;
     width: 75%;
@@ -111,258 +60,6 @@ main {
     background-color: var(--color-fondo);
 }
 
-main h1 {
-    font-size: 1.5rem;
-    color: var(--color-texto-medio);
-    margin-top: 0;
-}
-
-section {
-    font-size: 0;
-}
-
-/* Cajas de producto (2 por fila) */
-article {
-    display: inline-block;
-    vertical-align: top;
-    width: 48%;
-    margin: 1%;
-    padding: var(--espaciado-grande);
-    background-color: var(--color-fondo-articulo);
-    border: 1px solid var(--color-borde-articulo);
-    border-radius: 8px;
-    font-size: 16px;
-    text-align: left;
-    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.03);
-}
-
-article h2 {
-    font-size: 1.1rem;
-    margin-top: 0;
-    color: var(--color-texto-titulo);
-}
-
-article p {
-    color: var(--color-texto-suave);
-    font-size: 0.9rem;
-    line-height: 1.4;
-}
-
-.btn-comprar {
-    display: inline-block;
-    margin-top: var(--espaciado-pequeno);
-    color: var(--color-acento);
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 0.9rem;
-}
-
-.btn-comprar:hover {
-    text-decoration: underline;
-}
-
-/* ================= FOOTER ================= */
-footer {
-    clear: both;
-    width: 100%;
-    background-color: var(--color-fondo-footer);
-    padding: var(--espaciado-grande);
-    text-align: center;
-    border-top: 1px solid var(--color-borde-footer);
-}
-
-footer p {
-    margin: 0 0 var(--espaciado-pequeno) 0;
-    font-size: 0.9rem;
-    color: var(--color-texto-footer);
-}
-
-footer ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    font-size: 0;
-}
-
-footer ul li {
-    display: inline-block;
-    font-size: 14px;
-    margin: 0 var(--espaciado-pequeno);
-}
-
-footer ul li a {
-    color: var(--color-primario);
-    text-decoration: none;
-}
-
-footer ul li a:hover {
-    text-decoration: underline;
-}
-
-/* ================= HEADER ================= */
-header nav ul li a {
-    color: var(--color-texto-invertido);
-    font-weight: bold;
-    text-decoration: none;
-    padding: var(--espaciado-pequeno);
-    position: relative;
-    transition: color 0.3s ease;
-    border-radius: 9px;
-}
-
-header nav ul li a::after {
-    content: "";
-    position: absolute;
-    width: 0;
-    height: 2px;
-    bottom: 0;
-    left: 50%;
-    background-color: var(--color-texto-invertido);
-    transition: width 0.3s ease, left 0.3s ease;
-}
-
-header nav ul li a:hover::after {
-    width: 100%;
-    left: 0;
-}
-
-header nav ul li a:focus {
-    outline: 2px solid var(--color-texto-invertido);
-    outline-offset: 4px;
-}
-
-/* ================= ASIDE: INTERACTIVIDAD ================= */
-aside ul {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-}
-
-aside ul li {
-    margin-bottom: var(--espaciado-pequeno);
-}
-
-aside ul li a {
-    display: block;
-    padding: var(--espaciado-pequeno) var(--espaciado-medio);
-    background-color: var(--color-fondo);
-    border-radius: 6px;
-    text-decoration: none;
-    transition: background-color 0.3s ease, color 0.3s ease;
-}
-
-aside ul li a::before {
-    content: "• ";
-}
-
-aside ul li a:hover {
-    background-color: var(--color-enlace-aside-hover);
-    color: var(--color-texto-invertido);
-}
-
-aside ul li a:focus {
-    outline: 2px solid var(--color-secundario);
-    outline-offset: 2px;
-}
-
-/* ================= MAIN: TARJETAS ================= */
-article {
-    display: inline-block;
-    vertical-align: top;
-    width: 48%;
-    margin: 1%;
-    padding: var(--espaciado-grande);
-    background-color: var(--color-fondo);
-    border: 1px solid var(--color-borde-articulo);
-    border-radius: 12px;
-    font-size: 16px;
-    text-align: left;
-    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-article:hover {
-    transform: translateY(-4px);
-    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
-}
-
-article h2 {
-    font-size: 1.2rem;
-    margin-top: 0;
-    margin-bottom: var(--espaciado-medio);
-    color: var(--color-texto-titulo);
-}
-
-article h2::after {
-    content: "¡Oferta!";
-    display: inline-block;
-    vertical-align: middle;
-    background-color: var(--color-acento);
-    color: var(--color-texto-invertido);
-    font-size: 0.75rem;
-    font-weight: 600;
-    padding: 4px 8px;
-    border-radius: 4px;
-    margin-left: var(--espaciado-pequeno);
-}
-
-article p {
-    color: var(--color-texto-suave);
-    font-size: 0.95rem;
-    line-height: 1.5;
-    margin-bottom: var(--espaciado-medio);
-}
-
-/* ================= MAIN: BOTONES ================= */
-.btn-comprar {
-    display: inline-block;
-    padding: 10px 20px;
-    background-color: transparent;
-    border: 2px solid var(--color-acento);
-    border-radius: 6px;
-    color: var(--color-acento);
-    text-decoration: none;
-    font-weight: bold;
-    font-size: 0.95rem;
-    text-align: center;
-    transition: background-color 0.2s ease, color 0.2s ease, transform 0.1s ease;
-}
-
-.btn-comprar:hover {
-    background-color: var(--color-acento);
-    color: var(--color-texto-invertido);
-    text-decoration: none;
-}
-
-.btn-comprar:active {
-    transform: translateY(2px);
-}
-
-/* ================= FOOTER ================= */
-footer ul li a {
-    color: var(--color-primario);
-    text-decoration: none;
-    display: inline-block;
-    padding: var(--espaciado-pequeno) var(--espaciado-medio);
-    border-radius: 6px;
-    transition: background-color 0.3s ease, color 0.3s ease, transform 0.1s ease;
-}
-
-footer ul li a::before {
-    content: "• ";
-    font-weight: bold;
-}
-
-footer ul li a:hover {
-    background-color: var(--color-primario);
-    color: var(--color-texto-invertido);
-}
-
-footer ul li a:active {
-    transform: translateY(2px);
-}
-
-footer ul li a:focus {
-    outline: 2px solid var(--color-secundario);
-    outline-offset: 2px;
+.main__section {
+    font-size: 0; /* Truco para quitar espacios en inline-block */
 }
