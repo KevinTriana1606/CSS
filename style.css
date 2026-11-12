@@ -1,4 +1,3 @@
-/* IMPORTACIÓN DE MÓDULOS (Arquitectura) */
 @import url('assets/layout/header.css');
 @import url('assets/layout/sidebar.css');
 @import url('assets/layout/footer.css');
@@ -37,8 +36,6 @@
     --espaciado-grande: 24px;
 }
 
-
-/* ESTILOS BASE */
 * {
     box-sizing: border-box;
 }
@@ -53,13 +50,25 @@ html, body {
     background-color: var(--color-fondo);
 }
 
+.app-layout {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.main-wrapper {
+    display: flex;
+    flex: 1;
+}
+
 main {
-    float: right;
-    width: 75%;
+    flex: 1;
     padding: var(--espaciado-grande);
     background-color: var(--color-fondo);
 }
 
 .main__section {
-    font-size: 0; /* Truco para quitar espacios en inline-block */
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaciado-grande);
 }

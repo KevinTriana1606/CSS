@@ -14,7 +14,6 @@
     transform: translateY(2px);
 }
 
-/* MODIFICADOR: Botón primario (Borde y texto rojo) */
 .btn--primary {
     background-color: transparent;
     border: 2px solid var(--color-acento);
@@ -26,7 +25,6 @@
     color: var(--color-texto-invertido);
 }
 
-/* MODIFICADOR: Botón secundario (Borde y texto azul) */
 .btn--secondary {
     background-color: transparent;
     border: 2px solid var(--color-primario);

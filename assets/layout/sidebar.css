@@ -1,5 +1,8 @@
 .sidebar {
-    float: left;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaciado-grande);
+    
     width: 25%;
     padding: var(--espaciado-grande);
     background-color: var(--color-fondo-aside);
@@ -10,16 +13,13 @@
     color: var(--color-titulo-aside);
     border-bottom: 1px solid var(--color-borde-aside);
     padding-bottom: var(--espaciado-pequeno);
+    margin: 0;
 }
 
 .sidebar__list {
     list-style: none;
     padding: 0;
     margin: 0;
-}
-
-.sidebar__item {
-    margin-bottom: var(--espaciado-pequeno);
 }
 
 .sidebar__link {

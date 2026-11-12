@@ -3,86 +3,99 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Catalogo - Arquitectura BEM</title>
-    <!-- Google Fonts -->
+    <title>Catalogo - Arquitectura Total Flexbox</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
-    <!-- Archivo CSS Maestro -->
+
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-    <!-- BLOQUE: header -->
-    <header class="header">
-        <nav class="nav">
-            <ul class="nav__list">
-                <li class="nav__item"><a href="#" class="nav__link">Inicio</a></li>
-                <li class="nav__item"><a href="#" class="nav__link">Productos</a></li>
-                <li class="nav__item"><a href="#" class="nav__link">Ofertas</a></li>
-                <li class="nav__item"><a href="#" class="nav__link">Contacto</a></li>
-            </ul>
-        </nav>
-    </header>
+    <div class="app-layout">
+        
+        <header class="header">
 
-    <!-- BLOQUE: main -->
-    <main class="main">
-        <section class="main__section">
+            <div class="header__logo">TechStore</div>
+            <nav class="nav">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="#" class="nav__link">Inicio</a></li>
+                    <li class="nav__item"><a href="#" class="nav__link">Productos</a></li>
+                    <li class="nav__item"><a href="#" class="nav__link">Ofertas</a></li>
+                    <li class="nav__item"><a href="#" class="nav__link">Contacto</a></li>
+                </ul>
+            </nav>
+        </header>
+
+        <div class="main-wrapper">
             
-            <!-- BLOQUE: card con MODIFICADOR: card--destacada -->
-            <article class="card card--destacada">
-                <h2 class="card__title">Audifonos Bluetooth</h2>
-                <p class="card__description">Audifonos inalambricos con cancelacion activa de ruido.</p>
-                <p class="card__price">$149.900</p>
-                <!-- BOTÓN con MODIFICADOR: btn--primary -->
-                <a href="#" class="btn btn--primary">Comprar</a>
-            </article>
+            <aside class="sidebar">
+                <h2 class="sidebar__title">Categorias</h2>
+                <ul class="sidebar__list">
+                    <li class="sidebar__item"><a href="#" class="sidebar__link">Audio</a></li>
+                    <li class="sidebar__item"><a href="#" class="sidebar__link">Perifericos</a></li>
+                    <li class="sidebar__item"><a href="#" class="sidebar__link">Monitores</a></li>
+                    <li class="sidebar__item"><a href="#" class="sidebar__link">Accesorios</a></li>
+                </ul>
+            </aside>
 
-            <!-- BLOQUE: card -->
-            <article class="card">
-                <h2 class="card__title">Teclado Mecanico</h2>
-                <p class="card__description">Teclado mecanico con retroiluminacion RGB.</p>
-                <p class="card__price">$219.000</p>
-                <!-- BOTÓN con MODIFICADOR: btn--secondary -->
-                <a href="#" class="btn btn--secondary">Comprar</a>
-            </article>
+            <main class="main">
+                <section class="main__section">
+                    
+                    <article class="card card--destacada">
+                        <h2 class="card__title">Audifonos Bluetooth</h2>
+                        <p class="card__description">Audifonos inalambricos con cancelacion activa de ruido, bateria de larga duracion y almohadillas ergonomicas para maxima comodidad.</p>
+                        
+                        <div class="card__price-wrapper">
+                            <span class="card__price">$149.900</span>
+                            <span class="card__price-old">$199.900</span>
+                        </div>
+                        <a href="#" class="btn btn--primary">Comprar</a>
+                    </article>
 
-            <article class="card">
-                <h2 class="card__title">Mouse Gamer</h2>
-                <p class="card__description">Mouse inalambrico de alta precision.</p>
-                <p class="card__price">$98.500</p>
-                <a href="#" class="btn btn--secondary">Comprar</a>
-            </article>
+                    <article class="card">
+                        <h2 class="card__title">Teclado Mecanico</h2>
+                        <p class="card__description">Teclado mecanico con retroiluminacion RGB.</p>
+                        <div class="card__price-wrapper">
+                            <span class="card__price">$219.000</span>
+                            <span class="card__price-old">$250.000</span>
+                        </div>
+                        <a href="#" class="btn btn--secondary">Comprar</a>
+                    </article>
 
-            <article class="card">
-                <h2 class="card__title">Monitor UltraWide</h2>
-                <p class="card__description">Monitor IPS de 29 pulgadas Full HD.</p>
-                <p class="card__price">$899.000</p>
-                <a href="#" class="btn btn--secondary">Comprar</a>
-            </article>
-        </section>
-    </main>
+                    <article class="card">
+                        <h2 class="card__title">Mouse Gamer</h2>
+                        <p class="card__description">Mouse inalambrico de alta precision con sensor optico de 16000 DPI.</p>
+                        <div class="card__price-wrapper">
+                            <span class="card__price">$98.500</span>
+                        </div>
+                        <a href="#" class="btn btn--secondary">Comprar</a>
+                    </article>
 
-    <!-- BLOQUE: sidebar (Aside) -->
-    <aside class="sidebar">
-        <h2 class="sidebar__title">Categorias</h2>
-        <ul class="sidebar__list">
-            <li class="sidebar__item"><a href="#" class="sidebar__link">Audio</a></li>
-            <li class="sidebar__item"><a href="#" class="sidebar__link">Perifericos</a></li>
-            <li class="sidebar__item"><a href="#" class="sidebar__link">Monitores</a></li>
-            <li class="sidebar__item"><a href="#" class="sidebar__link">Accesorios</a></li>
-        </ul>
-    </aside>
+                    <article class="card">
+                        <h2 class="card__title">Monitor UltraWide</h2>
+                        <p class="card__description">Monitor IPS de 29 pulgadas Full HD.</p>
+                        <div class="card__price-wrapper">
+                            <span class="card__price">$899.000</span>
+                            <span class="card__price-old">$1.050.000</span>
+                        </div>
+                        <a href="#" class="btn btn--secondary">Comprar</a>
+                    </article>
 
-    <!-- BLOQUE: footer -->
-    <footer class="footer">
-        <p class="footer__text">&copy; 2026 Tienda. Todos los derechos reservados.</p>
-        <ul class="footer__list">
-            <li class="footer__item"><a href="#" class="footer__link">Facebook</a></li>
-            <li class="footer__item"><a href="#" class="footer__link">Instagram</a></li>
-            <li class="footer__item"><a href="#" class="footer__link">X</a></li>
-        </ul>
-    </footer>
+                </section>
+            </main>
+        </div>
+
+        <footer class="footer">
+            <p class="footer__text">&copy; 2026 TechStore. Todos los derechos reservados.</p>
+            <ul class="footer__list">
+                <li class="footer__item"><a href="#" class="footer__link">Facebook</a></li>
+                <li class="footer__item"><a href="#" class="footer__link">Instagram</a></li>
+                <li class="footer__item"><a href="#" class="footer__link">X</a></li>
+            </ul>
+        </footer>
+
+    </div>
 
 </body>
 </html>

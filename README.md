@@ -222,3 +222,14 @@ La modularidad permite que el equipo de desarrollo trabaje en paralelo sin gener
 
 **3. ¿Cómo esta metodología evita la guerra de especificidad (Cascada) al mantener un peso plano?**
 Antes, el CSS usaba selectores anidados como `article h2` o `aside ul li a`, lo que aumentaba el peso de la especificidad. Si querías sobrescribir un estilo, debías usar selectores más largos o `!important`. Con BEM, todos los estilos se aplican usando **una sola clase** (peso 10). Esto hace que la especificidad sea plana y predecible, evitando que reglas lejanas en otros archivos afecten accidentalmente a un componente.
+
+## Hallazgos: Arquitectura Total con Flexbox
+
+**(1) ¿Por qué fue crucial aplicar `min-height: 100vh` y `flex-direction: column` al contenedor global para controlar el pie de página?**
+Fue crucial porque antes el pie de página dependía de que el contenido empujara o de usar trucos con `clear: both` en los flotantes. Al usar `min-height: 100vh`, obligamos al contenedor global (`.app-layout`) a medir al menos el alto total de la pantalla. Al darle `flex-direction: column`, dividimos la pantalla en bloques verticales (header, centro, footer). Luego, al aplicar `flex: 1` al contenedor central (`.main-wrapper`), este absorbe todo el espacio sobrante, "empujando" el footer exactamente hacia el fondo de la pantalla, incluso si hay muy pocos productos en el catálogo.
+
+**(2) ¿Cómo la propiedad `gap` reemplazó el uso excesivo de márgenes laterales en los menús de navegación?**
+Antes, teníamos que darle `margin: 0 16px` a cada elemento de la lista (`.nav__item`), lo que ensuciaba el CSS y causaba problemas porque el primer y último elemento tenían márgenes innecesarios. Con `gap: var(--espaciado-medio)` aplicado directamente al contenedor padre (`.nav__list`), el navegador calcula automáticamente un espacio uniforme y perfecto **solo entre** los elementos, eliminando la necesidad de calcular márgenes individuales y manteniendo el código mucho más limpio y mantenible.
+
+**(3) ¿Cómo la unión de BEM, Custom Properties y Flexbox te permitió crear una tarjeta de producto resistente a diferentes longitudes de texto?**
+La combinación fue perfecta: **BEM** nos dio clases planas y predecibles (`.card__description`) evitando conflictos de especificidad; las **Custom Properties** unificaron los espacios; y **Flexbox** hizo la magia estructural. Al aplicar `display: flex; flex-direction: column` a la `.card`, y darle `flex-grow: 1` a la descripción, creamos un "resorte invisible". Si una tarjeta tiene un texto corto y otra tiene un texto largo, la descripción de la tarjeta corta se estira para ocupar el espacio vacío, garantizando que el área de precios y el botón de "Comprar" queden perfectamente alineados al fondo en todas las tarjetas, sin importar cuánto texto tengan arriba. ¡La simetría visual está garantizada!

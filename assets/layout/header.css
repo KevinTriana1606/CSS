@@ -1,23 +1,29 @@
 .header {
     width: 100%;
     background-color: var(--color-fondo-header);
-    background-image: url('../../img/header.jpg'); /* Ojo: sube dos niveles para salir de CSS/layout/ */
+    background-image: url('../../img/header.jpg');
     background-size: cover;
     background-position: center;
     padding: var(--espaciado-grande);
-    text-align: center;
+    
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.header__logo {
+    color: var(--color-texto-invertido);
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
 }
 
 .nav__list {
+    display: flex;
+    gap: var(--espaciado-medio);
     margin: 0;
     padding: 0;
     list-style: none;
-}
-
-.nav__item {
-    display: inline-block;
-    font-size: 16px;
-    margin: 0 var(--espaciado-medio);
 }
 
 .nav__link {
