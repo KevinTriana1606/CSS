@@ -1,6 +1,5 @@
 .sidebar {
-    float: left;
-    width: 25%;
+    grid-area: sidebar;
     padding: var(--espaciado-grande);
     background-color: var(--color-fondo-aside);
 }

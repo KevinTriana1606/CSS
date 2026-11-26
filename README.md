@@ -222,3 +222,15 @@ La modularidad permite que el equipo de desarrollo trabaje en paralelo sin gener
 
 **3. ¿Cómo esta metodología evita la guerra de especificidad (Cascada) al mantener un peso plano?**
 Antes, el CSS usaba selectores anidados como `article h2` o `aside ul li a`, lo que aumentaba el peso de la especificidad. Si querías sobrescribir un estilo, debías usar selectores más largos o `!important`. Con BEM, todos los estilos se aplican usando **una sola clase** (peso 10). Esto hace que la especificidad sea plana y predecible, evitando que reglas lejanas en otros archivos afecten accidentalmente a un componente.
+
+# Hallazgos: Grid CSS Avanzado
+
+**1. ¿Por qué usar `grid-template-areas` hace que el código sea más legible para un humano?**
+Porque funciona como un "mapa visual" o un dibujo de la página directamente en el código. En lugar de leer números y posiciones complejas, podemos ver literalmente palabras como "header" o "sidebar" formando el esqueleto de la página. Cualquier desarrollador puede entender la estructura de un vistazo sin tener que calcular mentalmente dónde termina una columna.
+
+**2. ¿Qué magia matemática ocurre cuando combinas `auto-fit` con `minmax()` en una galería?**
+La función `minmax(280px, 1fr)` le dice al navegador: "haz que la tarjeta mida mínimo 280px, y si sobra espacio, dale una fracción equitativa (1fr)". El `auto-fit` le dice: "calcula cuántas columnas de mínimo 280px caben en la pantalla actual". El resultado es que si achicas la ventana, las tarjetas bajan automáticamente a la siguiente fila sin necesidad de Media Queries. Es un comportamiento 100% líquido y responsivo.
+
+**3. ¿Cuál es la regla de oro moderna para decidir cuándo usar Grid y cuándo usar Flexbox?**
+La regla es: **Grid para la macro-estructura (Layout) y Flexbox para la micro-estructura (Componentes)**. 
+Usamos Grid cuando necesitamos controlar el diseño en dos dimensiones (filas y columnas al mismo tiempo), como el esqueleto general de la página o la cuadrícula de productos. Usamos Flexbox cuando necesitamos distribuir elementos en una sola dimensión (ya sea una fila o una columna), como alinear un logo con un menú, o alinear el texto de una tarjeta.

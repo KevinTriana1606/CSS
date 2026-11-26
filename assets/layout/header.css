@@ -1,5 +1,5 @@
 .header {
-    width: 100%;
+    grid-area: header;
     background-color: var(--color-fondo-header);
     background-image: url('../../img/header.jpg'); /* Ojo: sube dos niveles para salir de CSS/layout/ */
     background-size: cover;

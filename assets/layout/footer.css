@@ -1,6 +1,5 @@
 .footer {
-    clear: both;
-    width: 100%;
+    grid-area: footer;
     background-color: var(--color-fondo-footer);
     padding: var(--espaciado-grande);
     text-align: center;
