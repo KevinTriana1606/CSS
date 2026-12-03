@@ -104,6 +104,8 @@ tradicionales de CSS:
   su tamano con background-size: cover y su posicion con
   background-position: center.
 
+##SUBACTIVIDAD: 1
+
 ## HALLAZGOS: EL MODELO DE CAJA
 
 1. Diferencia practica entre Margin y Padding
@@ -234,3 +236,28 @@ La función `minmax(280px, 1fr)` le dice al navegador: "haz que la tarjeta mida 
 **3. ¿Cuál es la regla de oro moderna para decidir cuándo usar Grid y cuándo usar Flexbox?**
 La regla es: **Grid para la macro-estructura (Layout) y Flexbox para la micro-estructura (Componentes)**. 
 Usamos Grid cuando necesitamos controlar el diseño en dos dimensiones (filas y columnas al mismo tiempo), como el esqueleto general de la página o la cuadrícula de productos. Usamos Flexbox cuando necesitamos distribuir elementos en una sola dimensión (ya sea una fila o una columna), como alinear un logo con un menú, o alinear el texto de una tarjeta.
+
+# SUBACTIVIDAD 8: DISEÑO RESPONSIVO Y MOBILE FIRST
+
+## HALLAZGOS: MOBILE FIRST Y MEDIA QUERIES
+
+**1. ¿Por qué la etiqueta viewport es la llave maestra del diseño responsivo?**
+Porque le dice al navegador del celular que use el ancho real físico de la pantalla (`width=device-width`). Sin esta etiqueta, el celular asume que está viendo una página de computador y la "aleja" (hace un zoom out) para que quepa, haciendo que todo se vea diminuto. Al declarar el viewport, nuestras Media Queries y CSS Grid funcionan correctamente porque el navegador entiende el verdadero tamaño del dispositivo.
+
+**2. Diferencia de impacto (CPU/Red) entre `min-width` (Mobile First) vs `max-width` (Desktop First):**
+Con **Mobile First (`min-width`)**, el celular descarga primero un CSS base ligero y rápido; solo si la pantalla es más grande (tablet/PC), el navegador aplica el resto de estilos. Esto ahorra datos y procesamiento (CPU). Con **Desktop First (`max-width`)**, el celular se ve obligado a descargar y renderizar todas las reglas complejas de escritorio, para luego tener que sobrescribirlas con reglas móviles. Esto es ineficiente y hace que la página cargue más lento en dispositivos móviles.
+
+**3. ¿Cómo lograron tus áreas de Grid (Grid Areas) reorganizar zonas completas del HTML sin tener que mover etiquetas físicas en el documento?**
+Porque Grid nos permite separar la estructura visual del orden del código fuente (HTML). Al declarar nombres en `grid-template-areas`, simplemente le dictamos al navegador cómo "dibujar" la página. No importa si en el HTML el `<footer>` está escrito antes que el `<main>`; al asignarle a cada etiqueta su `grid-area`, el navegador la colocará exactamente en la zona indicada, adaptándose mediante Media Queries sin tocar una sola línea del HTML.
+
+## IMPLEMENTACIÓN DE MEDIA QUERIES Y MENÚ VISUAL
+
+- **4 Puntos de quiebre (Breakpoints):** Se programaron 4 Media Queries (576px, 768px, 992px y 1200px) para escalar progresivamente el diseño desde un celular hasta un monitor de escritorio.
+- **Estrategia de Menú Visual:** Para evitar dependencias de JavaScript o comportamientos complejos del navegador, se implementó una solución puramente CSS. En vista móvil (base), el menú de enlaces se oculta (`display: none`) y se muestra un indicador visual (`☰ Menú`). Al superar los 768px, el indicador desaparece y la lista de enlaces se muestra horizontalmente usando Flexbox (`display: flex`).
+
+## VERSIONADO (SUBTAREA 8)
+
+```bash
+git add .
+git commit -m "feat(layout): implementar mobile first con media queries para escalabilidad responsiva"
+git push origin feature/diseno-responsivo

@@ -1,17 +1,16 @@
 .header {
-    grid-area: header;
+    width: 100%;
     background-color: var(--color-fondo-header);
-    background-image: url('../../img/header.jpg'); /* Ojo: sube dos niveles para salir de CSS/layout/ */
+    background-image: url('../../img/header.jpg');
     background-size: cover;
     background-position: center;
-    padding: var(--espaciado-grande);
+    padding: var(--espaciado-medio); 
     text-align: center;
+    grid-area: header;
 }
 
 .nav__list {
-    margin: 0;
-    padding: 0;
-    list-style: none;
+    display: none; 
 }
 
 .nav__item {
@@ -49,4 +48,12 @@
 .nav__link:focus {
     outline: 2px solid var(--color-texto-invertido);
     outline-offset: 4px;
+}
+
+.nav__btn {
+    font-size: 1.2rem;
+    color: var(--color-texto-invertido);
+    cursor: pointer;
+    text-align: center;
+    font-weight: bold;
 }
